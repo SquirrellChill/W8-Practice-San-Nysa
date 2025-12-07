@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LAB08.3: Responsive Menu</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Custom style for body alignment */
+        body {
+            background-color: #f7f7f7;
+            padding: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="max-w-5xl mx-auto bg-white p-6 md:p-10 shadow-xl rounded-lg">
+        <div class="text-center mb-8">
+            <h1 class="text-3xl font-bold text-gray-800 mb-2">Our Menu</h1>
+            <div class="w-16 h-1 bg-yellow-600 mx-auto rounded"></div>
+        </div>
+
+        <div class="flex flex-wrap justify-center gap-3 mb-10">
+            <button class="px-4 py-2 text-sm font-semibold bg-yellow-600 text-white rounded-lg shadow-md hover:bg-yellow-700 transition">All</button>
+            <button class="px-4 py-2 text-sm font-semibold text-gray-700 bg-gray-100 rounded-lg hover:bg-gray-200 transition">Breakfast</button>
+            <button class="px-4 py-2 text-sm font-semibold text-gray-700 bg-gray-100 rounded-lg hover:bg-gray-200 transition">Lunch</button>
+            <button class="px-4 py-2 text-sm font-semibold text-gray-700 bg-gray-100 rounded-lg hover:bg-gray-200 transition">Shakes</button>
+            <button class="px-4 py-2 text-sm font-semibold text-gray-700 bg-gray-100 rounded-lg hover:bg-gray-200 transition">Dinner</button>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-10">
+
+            <div class="flex items-start space-x-4">
+                <img src="https://i.pinimg.com/736x/39/99/53/399953a7c4ccf06cfc578a959f0fb097.jpg" alt="Fish-and-Chip" class="w-24 h-24 object-cover rounded-md flex-shrink-0 shadow">
+                <div class="flex-grow">
+                    <div class="flex justify-between items-start mb-1">
+                        <h3 class="font-bold text-lg text-gray-900">Fish and Chips</h3>
+                        <span class="font-bold text-yellow-600 ml-4">$15.99</span>
+                    </div>
+                    <p class="text-sm text-gray-600">
+                        Still the king. Crispy batter, thick-cut chips, mushy peas, curry sauce or gravy in the North. Best eaten out of paper by the sea.
+                    </p>
+                </div>
+            </div>
+
+            <div class="flex items-start space-x-4">
+                <img src="https://i.pinimg.com/736x/42/e7/df/42e7dfd940f3101b2f12989821565a82.jpg" alt="Sunday Roast" class="w-24 h-24 object-cover rounded-md flex-shrink-0 shadow">
+                <div class="flex-grow">
+                    <div class="flex justify-between items-start mb-1">
+                        <h3 class="font-bold text-lg text-gray-900">Sunday Roast</h3>
+                        <span class="font-bold text-yellow-600 ml-4">$13.99</span>
+                    </div>
+                    <p class="text-sm text-gray-600">
+                        Roast beef (or chicken/lamb/pork), Yorkshire puddings, roast potatoes, gravy, veg, and horseradish/mint sauce. The national religion.
+                    </p>
+                </div>
+            </div>
+
+            <div class="flex items-start space-x-4">
+                <img src="https://i.pinimg.com/1200x/cc/b1/d0/ccb1d08189d3f8026cae94083dcfa291.jpg" alt="Pie and Mash" class="w-24 h-24 object-cover rounded-md flex-shrink-0 shadow">
+                <div class="flex-grow">
+                    <div class="flex justify-between items-start mb-1">
+                        <h3 class="font-bold text-lg text-gray-900">Pie and Mash</h3>
+                        <span class="font-bold text-yellow-600 ml-4">$10.99</span>
+                    </div>
+                    <p class="text-sm text-gray-600">
+                        Especially in London: meat pie, mashed potato, parsley liquor (green sauce), jellied eels on the side if you’re brave.
+                    </p>
+                </div>
+            </div>
+            
+            <div class="flex items-start space-x-4">
+                <img src="https://i.pinimg.com/1200x/99/b2/0d/99b20dc7d318e0f25576ba258ea02579.jpg" alt="Cottage Pie" class="w-24 h-24 object-cover rounded-md flex-shrink-0 shadow">
+                <div class="flex-grow">
+                    <div class="flex justify-between items-start mb-1">
+                        <h3 class="font-bold text-lg text-gray-900">Cottage Pie</h3>
+                        <span class="font-bold text-yellow-600 ml-4">$15.50</span>
+                    </div>
+                    <p class="text-sm text-gray-600">
+                        Beef (cottage) topped with mashed potato and baked.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</body>
+</html>

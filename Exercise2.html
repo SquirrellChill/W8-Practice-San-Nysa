@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LAB08.2 - 3 Tabs</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 flex items-center justify-center min-h-screen p-4">
+
+  <div class="bg-white rounded-lg shadow-lg w-96 overflow-hidden">
+    <!-- About Section -->
+    <div class="p-6 text-center">
+      <h2 class="text-2xl font-bold text-gray-800">About</h2>
+      <p class="text-sm text-gray-500 mt-2">
+        We are a creative studio passionate about crafting beautiful digital experiences that inspire and connect people around the world.
+      </p>
+    </div>
+
+    <!-- Image -->
+    <div class="w-full h-48">
+      <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800&h=400&fit=crop" 
+           alt="Mountain path" 
+           class="w-full h-full object-cover">
+    </div>
+
+    <!-- Tabs -->
+    <div class="flex border-b border-gray-200">
+      <button data-tab="history" 
+              class="tab-btn flex-1 py-3 text-sm font-medium text-gray-600 hover:text-gray-900 
+                     border-b-2 border-transparent hover:border-gray-400 transition 
+                     active">
+        History
+      </button>
+      <button data-tab="vision" 
+              class="tab-btn flex-1 py-3 text-sm font-medium text-gray-600 hover:text-gray-900 
+                     border-b-2 border-transparent hover:border-gray-400 transition">
+        Vision
+      </button>
+      <button data-tab="goals" 
+              class="tab-btn flex-1 py-3 text-sm font-medium text-gray-600 hover:text-gray-900 
+                     border-b-2 border-transparent hover:border-gray-400 transition">
+        Goals
+      </button>
+    </div>
+
+    <!-- Tab Contents -->
+    <div class="p-6">
+      <!-- History -->
+      <div id="history" class="tab-content">
+        <h3 class="font-semibold text-gray-800 mb-2">History</h3>
+        <p class="text-sm text-gray-600 leading-relaxed">
+          Founded in 2015 by a small group of designers and developers in London, we started as a weekend project building tools for fellow creatives. 
+          What began in a coffee shop has grown into an award-winning studio trusted by brands across Europe and North America. From our first client — a local bakery — to working with global companies, we've stayed true to our roots: simple, thoughtful, human-centered design.
+        </p>
+      </div>
+
+      <!-- Vision -->
+      <div id="vision" class="tab-content hidden">
+        <h3 class="font-semibold text-gray-800 mb-2">Vision</h3>
+        <p class="text-sm text-gray-600 leading-relaxed">
+          We believe technology should make life simpler, not more complicated. Our vision is a web where beauty and function live in perfect harmony — where every pixel has purpose, and every interaction feels natural.
+           We dream of a digital world that's inclusive, sustainable, and joyful to use.
+        </p>
+      </div>
+
+      <!-- Goals -->
+      <div id="goals" class="tab-content hidden">
+        <h3 class="font-semibold text-gray-800 mb-2">Goals</h3>
+        <p class="text-sm text-gray-600 leading-relaxed">
+            <li>Launch 12 groundbreaking projects in 2025 </li> 
+            <li>Help 100+ nonprofits get beautiful, free websites  </li>
+            <li>Reduce our carbon footprint by 50% through green hosting  </li>
+            <li>Mentor the next generation of diverse designers </li> 
+            <li>Keep learning, keep shipping, keep smiling</li>
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tabs = document.querySelectorAll('.tab-btn');
+    const contents = document.querySelectorAll('.tab-content');
+
+    tabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        // Remove active state from all tabs
+        tabs.forEach(t => {
+          t.classList.remove('text-gray-900', 'border-gray-900');
+          t.classList.add('text-gray-600', 'border-transparent');
+        });
+
+        // Add active state to clicked tab
+        tab.classList.remove('text-gray-600', 'border-transparent');
+        tab.classList.add('text-gray-900', 'border-gray-900');
+
+        // Hide all content
+        contents.forEach(c => c.classList.add('hidden'));
+
+        // Show selected content
+        const target = tab.getAttribute('data-tab');
+        document.getElementById(target).classList.remove('hidden');
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LAB08.7: Slide-Out Side Bar</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body>
+    <div class="p-6">
+        <header class="flex justify-end items-center bg-white border-b pb-4">
+            <button id="open-sidebar-btn" class="text-gray-800 hover:text-gray-600 focus:outline-none">
+                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path>
+                </svg>
+            </button>
+        </header>
+
+        <p class="mt-4 text-gray-600">
+            Click the menu icon in the top right to see the slide-out sidebar.
+        </p>
+    </div>
+
+    <div id="sidebar" class="fixed top-0 right-0 h-full w-64 bg-white shadow-2xl z-50 transform translate-x-full transition-transform duration-300 ease-in-out">
+        
+        <div class="flex justify-between items-center p-4 border-b">
+            <h2 class="text-xl font-bold text-gray-800 uppercase">SIDE-BAR</h2>
+            <button id="close-sidebar-btn" class="text-gray-500 hover:text-red-600 focus:outline-none">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+            </button>
+        </div>
+
+        <nav class="p-4 space-y-4 text-lg">
+            <a href="#" class="block text-gray-700 hover:text-blue-600 transition duration-200">Home</a>
+            <a href="#" class="block text-gray-700 hover:text-blue-600 transition duration-200">About</a>
+            <a href="#" class="block text-gray-700 hover:text-blue-600 transition duration-200">Projects</a>
+            <a href="#" class="block text-gray-700 hover:text-blue-600 transition duration-200">Contact</a>
+        </nav>
+
+        <div class="absolute bottom-4 left-4 flex space-x-3">
+            <a href="#" class="text-gray-500 hover:text-blue-500">
+                <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2C6.477 2 2 6.477 2 12c0 4.418 2.866 8.165 6.839 9.489.5.092.682-.218.682-.485 0-.237-.008-.868-.013-1.703-2.782.604-3.369-1.34-3.369-1.34-.454-1.157-1.11-1.464-1.11-1.464-.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.53 2.341 1.088 2.91.83.092-.644.352-1.088.638-1.339-2.22-.253-4.555-1.11-4.555-4.927 0-1.088.39-1.977 1.03-2.673-.103-.253-.448-1.268.098-2.645 0 0 .84-.268 2.75 1.025.798-.222 1.636-.333 2.474-.336 0 0 0 0 0 0 .838.003 1.677.114 2.475.336 1.909-1.293 2.747-1.025 2.747-1.025.546 1.377.202 2.392.098 2.645.64.696 1.027 1.585 1.027 2.673 0 3.826-2.338 4.671-4.564 4.927.359.307.678.915.678 1.846 0 1.334-.012 2.41-.012 2.73 0 .269.18.579.688.484C18.144 20.165 21 16.418 21 12c0-5.523-4.477-10-10-10z"></path></svg>
+            </a>
+            <span class="w-6 h-6 flex items-center justify-center text-sm font-bold text-gray-500 border border-gray-500 rounded-sm">Bē</span>
+            <a href="#" class="text-gray-500 hover:text-blue-700">
+                <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.3c-1.127 0-2.035-.909-2.035-2.036 0-1.127.908-2.035 2.035-2.035 1.127 0 2.035.908 2.035 2.035 0 1.127-.908 2.036-2.035 2.036zm13.5 12.3h-3v-5.604c0-3.368-4.012-3.233-4.012 0v5.604h-3v-11h3v1.765c1.396-2.585 7.012-2.35 7.012 3.992v5.243z"></path></svg>
+            </a>
+        </div>
+
+    </div>
+    
+    <script>
+        const sidebar = document.getElementById('sidebar');
+        const openBtn = document.getElementById('open-sidebar-btn');
+        const closeBtn = document.getElementById('close-sidebar-btn');
+
+        openBtn.addEventListener('click', () => {
+            sidebar.classList.remove('translate-x-full');
+        });
+
+        closeBtn.addEventListener('click', () => {
+            sidebar.classList.add('translate-x-full');
+        });
+    </script>
+</body>
+</html>
